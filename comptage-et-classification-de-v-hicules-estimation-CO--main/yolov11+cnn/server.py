@@ -35,7 +35,7 @@ app.add_middleware(
 print("Loading AI Models...")
 tracker = VehicleTracker(YOLO_MODEL)
 re_classifier = CarClassifier(CNN_MODEL_PATH)
-db_logger = TrafficLogger(password="ghaith")
+db_logger = TrafficLogger()
 print("Models Loaded. Server Ready.")
 
 

@@ -25,7 +25,7 @@ INTERVAL_SECONDS = 30
 # 1. INITIALIZATION
 tracker = VehicleTracker(YOLO_MODEL)
 re_classifier = CarClassifier(CNN_MODEL_PATH)
-db_logger = TrafficLogger(password="ghaith")
+db_logger = TrafficLogger()
 
 def get_vehicle_metrics(frame, box, yolo_label, re_classifier):
     """Refines vehicle type and gets associated CO2."""

@@ -261,3 +261,7 @@ For questions or suggestions:
 ---
 
 **Last Updated:** 2026-05-10
+
+## Secure local database configuration
+
+Set `MYSQL_HOST`, `MYSQL_USER`, `MYSQL_PASSWORD`, and `MYSQL_DATABASE` in your shell before launching the backend. The example file documents the variables; the application does not automatically load it. Use a dedicated database account instead of root, do not commit credentials, and rotate any credentials previously committed. This local prototype is not intended for public deployment without authentication and authorization.

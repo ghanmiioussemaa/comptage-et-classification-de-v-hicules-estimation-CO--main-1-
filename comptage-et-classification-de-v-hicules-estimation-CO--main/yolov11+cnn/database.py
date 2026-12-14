@@ -1,8 +1,15 @@
+import os
 import mysql.connector
 from datetime import datetime
 
 class TrafficLogger:
-    def __init__(self, host="localhost", user="root", password="ghaith", database="traffic_ml_db"):
+    def __init__(self, host=None, user=None, password=None, database=None):
+        host = host or os.getenv("MYSQL_HOST", "localhost")
+        user = user or os.getenv("MYSQL_USER", "traffic_app")
+        password = password if password is not None else os.getenv("MYSQL_PASSWORD")
+        database = database or os.getenv("MYSQL_DATABASE", "traffic_ml_db")
+        if not password:
+            raise RuntimeError("Set MYSQL_PASSWORD before starting the traffic backend.")
         self.connection = mysql.connector.connect(
             host=host,
             user=user,
